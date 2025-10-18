@@ -6,12 +6,16 @@ let centerX, centerY;
 let letters = [];
 let lastChangeTime = 0;
 let interval = 2000; // 2 seconds in ms
+let cnv;
 
 let stars = [];
 let constellations = [];
 
 function setup() {
-  createCanvas(800, 800);
+  cnv = createCanvas(800, 800);
+  let cx = (windowWidth - cnv.width) / 2;
+  let cy = (windowHeight - cnv.height) / 2;
+  cnv.position(cx, cy);
   angleMode(RADIANS);
   video = createCapture(VIDEO, { flipped: false });
   video.size(640, 480);
@@ -41,7 +45,7 @@ function draw() {
   //tint(255, 30);
   image(video, 0, 0, width, height);
   noTint();
-  stroke(200);
+  stroke(0, 255, 0);
   noFill();
   // check if 2 seconds passed
   if (millis() - lastChangeTime > interval) {
